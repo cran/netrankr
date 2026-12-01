@@ -1,7 +1,7 @@
 Package: netrankr
 Type: Package
 Title: Analyzing Partial Rankings in Networks
-Version: 2.0.0
+Version: 2.1.0
 Authors@R: c(
     person("David", "Schoch", email = "david@schochastics.net", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-2952-4812")),
@@ -25,15 +25,15 @@ Depends: R (>= 3.5.0)
 Imports: igraph (>= 2.1.0), Rcpp (>= 0.12.8), Matrix
 LinkingTo: Rcpp,RcppArmadillo
 Suggests: knitr, rmarkdown, magrittr, testthat, shiny (>= 0.13), miniUI
-        (>= 0.1.1), rstudioapi (>= 0.5), covr
+        (>= 0.1.1), rstudioapi (>= 0.5)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
 NeedsCompilation: yes
-Packaged: 2026-09-30 09:30:30 UTC; david
+Packaged: 2026-12-01 20:08:11 UTC; david
 Author: David Schoch [aut, cre] (ORCID:
     <https://orcid.org/0000-0003-2952-4812>),
   Julian Müller [ctb]
 Maintainer: David Schoch <david@schochastics.net>
 Repository: CRAN
-Date/Publication: 2026-09-30 15:00:32 UTC
+Date/Publication: 2026-12-01 20:40:02 UTC

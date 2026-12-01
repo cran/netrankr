@@ -370,20 +370,18 @@ observed network <span class="math inline">\(x\)</span> as <span class="math inl
 <br />
 </p>
 <p>With this notion of indirect relations, we can express all centrality
-indices in a common framework as <span class="math display">\[
-c_\tau(i)=\sum\limits_{t \in \mathcal{N}} \tau(x)_{it}
-\]</span> Degree and closeness centrality, for instance, can be obtained
-by setting <span class="math inline">\(\tau=id\)</span> and <span class="math inline">\(\tau=dist\)</span>, respectively. Others need
-several additional specifications which can be found in <a href="https://dx.doi.org/10.1177/2059799116630650">Brandes (2016)</a> or
+indices in a common framework as <span class="math display">\[c_\tau(i)=\sum\limits_{t \in \mathcal{N}}
+\tau(x)_{it}\]</span> Degree and closeness centrality, for instance, can
+be obtained by setting <span class="math inline">\(\tau=id\)</span> and
+<span class="math inline">\(\tau=dist\)</span>, respectively. Others
+need several additional specifications which can be found in <a href="https://dx.doi.org/10.1177/2059799116630650">Brandes (2016)</a> or
 <a href="https://doi.org/10.1017/S0956792516000401">Schoch &amp; Brandes
 (2016)</a>.<br />
 With this framework, all centrality indices can be characterized as
 degree-like measures in a suitably transformed network <span class="math inline">\(\tau(x)\)</span>. To build specific indices, we
-follow the <em>analytic pipeline</em> for centrality assessment: <span class="math display">\[
-\text{Observed network}\;(x) \longrightarrow
+follow the <em>analytic pipeline</em> for centrality assessment: <span class="math display">\[\text{Observed network}\;(x) \longrightarrow
 \text{transformation}\;(\tau(x)) \longrightarrow
-\text{aggregation}\;(e.g. \sum_j \tau(x)_{ij})
-\]</span></p>
+\text{aggregation}\;(e.g. \sum_j \tau(x)_{ij})\]</span></p>
 <hr />
 </div>
 <div id="building-indices-with-the-netrankr-package" class="section level2">
@@ -429,11 +427,9 @@ this is simply the sum operation.</p>
 <span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>  <span class="fu">indirect_relations</span>(<span class="at">type=</span><span class="st">&quot;walks&quot;</span>,<span class="at">FUN=</span>walks_limit_prop) <span class="sc">%&gt;%</span> </span>
 <span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>  <span class="fu">aggregate_positions</span>(<span class="at">type=</span><span class="st">&quot;sum&quot;</span>)</span></code></pre></div>
 <p>For closeness <code>type=&quot;invsum&quot;</code> is used since traditional
-closeness is defined as <span class="math display">\[
-c_c(i)=\frac{1}{\sum_t dist(i,t)}.
-\]</span> To obtain a slight variant of closeness, i.e. <span class="math display">\[
-c_c(i)=\sum_t \frac{1}{dist(i,t)},
-\]</span> the following code can be used:</p>
+closeness is defined as <span class="math display">\[c_c(i)=\frac{1}{\sum_t dist(i,t)}.\]</span> To
+obtain a slight variant of closeness, i.e. <span class="math display">\[c_c(i)=\sum_t \frac{1}{dist(i,t)},\]</span> the
+following code can be used:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co">#harmonic closeness</span></span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>g <span class="sc">%&gt;%</span> </span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="fu">indirect_relations</span>(<span class="at">type=</span><span class="st">&quot;dist_sp&quot;</span>,<span class="at">FUN=</span>dist_inv) <span class="sc">%&gt;%</span> </span>

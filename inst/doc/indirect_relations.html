@@ -366,11 +366,11 @@ observed network <span class="math inline">\(x\)</span> as <span class="math inl
 <br />
 </p>
 <p>With this notion of indirect relations, we can express centrality
-indices in a common framework as <span class="math display">\[
-c_\tau(i)=\sum\limits_{t \in \mathcal{N}} \tau(x)_{it}
-\]</span> Degree and closeness centrality, for instance, can be obtained
-by setting <span class="math inline">\(\tau=id\)</span> and <span class="math inline">\(\tau=dist\)</span>, respectively. Others need
-several additional specifications which can be found in <a href="https://dx.doi.org/10.1177/2059799116630650">Brandes (2016)</a> or
+indices in a common framework as <span class="math display">\[c_\tau(i)=\sum\limits_{t \in \mathcal{N}}
+\tau(x)_{it}\]</span> Degree and closeness centrality, for instance, can
+be obtained by setting <span class="math inline">\(\tau=id\)</span> and
+<span class="math inline">\(\tau=dist\)</span>, respectively. Others
+need several additional specifications which can be found in <a href="https://dx.doi.org/10.1177/2059799116630650">Brandes (2016)</a> or
 <a href="https://doi.org/10.1017/S0956792516000401">Schoch &amp; Brandes
 (2016)</a>.<br />
 With this framework, we can characterize centrality indices as
@@ -471,10 +471,9 @@ straightforward to pass your own transformation function.</p>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>    x <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (x <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">max</span>(x)</span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>}</span>
 <span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>D <span class="ot">&lt;-</span> <span class="fu">indirect_relations</span>(g, <span class="at">type =</span> <span class="st">&quot;dist_sp&quot;</span>, <span class="at">FUN =</span> dist_integration)</span></code></pre></div>
-<p>The function <code>dist_integration()</code> computes <span class="math display">\[
-\tau(x)_{ij}=1-\frac{dist(i,j)-1}{max_{i,j}\; dist(i,j)}
-\]</span> which is used in the centrality index <em>integration</em>
-defined by <a href="https://doi.org/10.1016/S0378-8733(97)00007-5">Valente and Foreman
+<p>The function <code>dist_integration()</code> computes <span class="math display">\[\tau(x)_{ij}=1-\frac{dist(i,j)-1}{max_{i,j}\;
+dist(i,j)}\]</span> which is used in the centrality index
+<em>integration</em> defined by <a href="https://doi.org/10.1016/S0378-8733(97)00007-5">Valente and Foreman
 (1998)</a></p>
 <p>The computed relations CAN be used to build centrality indices
 (e.g. with the provided Rstudio <code>index_builder()</code>), but also
